@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SignUpForm } from "@/components/auth/sign-up-form";
+import { brand } from "@/config/brand";
 
 export default function SignUpPage() {
   return (
@@ -8,7 +9,7 @@ export default function SignUpPage() {
         Create your account
       </h2>
       <p className="text-gray-500 text-sm mb-6">
-        Choose how you want to use Vendorz
+        Choose how you want to use {brand.name}
       </p>
 
       <SignUpForm />

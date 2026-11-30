@@ -4,11 +4,16 @@ import { useCart } from "@/components/customer/cart-provider";
 import type { Product } from "@/types";
 
 interface Props {
-  product: Product;
+  product: Pick<Product, "id" | "name" | "price">;
   sellerId: string;
+  label?: string;
+  className?: string;
 }
 
-export function AddToCartButton({ product, sellerId }: Props) {
+const DEFAULT_CLASS =
+  "mt-1.5 text-xs bg-blue-600 hover:bg-blue-700 text-white font-semibold px-3 py-1.5 rounded-lg transition-colors";
+
+export function AddToCartButton({ product, sellerId, label = "Add", className = DEFAULT_CLASS }: Props) {
   const { addItem } = useCart();
 
   return (
@@ -22,9 +27,9 @@ export function AddToCartButton({ product, sellerId }: Props) {
           quantity: 1,
         })
       }
-      className="mt-1.5 text-xs bg-blue-600 hover:bg-blue-700 text-white font-semibold px-3 py-1.5 rounded-lg transition-colors"
+      className={className}
     >
-      Add
+      {label}
     </button>
   );
 }

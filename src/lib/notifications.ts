@@ -1,8 +1,9 @@
 import type { OrderStatus } from "@/types";
+import { brand } from "@/config/brand";
 
 const STATUS_MESSAGES: Partial<Record<OrderStatus, { customer?: string; courier?: string; seller?: string }>> = {
   confirmed: {
-    customer: "Your Vendorz order has been confirmed and is being prepared.",
+    customer: `Your ${brand.name} order has been confirmed and is being prepared.`,
     seller: "New order confirmed — start preparing it.",
   },
   preparing: {
@@ -10,7 +11,7 @@ const STATUS_MESSAGES: Partial<Record<OrderStatus, { customer?: string; courier?
   },
   courier_assigned: {
     customer: "A courier has been assigned and is on the way to collect your order.",
-    courier: "You have a new delivery job on Vendorz. Check the app for details.",
+    courier: `You have a new delivery job on ${brand.name}. Check the app for details.`,
   },
   courier_travelling: {
     customer: "Your courier is heading to collect your order.",
@@ -25,7 +26,7 @@ const STATUS_MESSAGES: Partial<Record<OrderStatus, { customer?: string; courier?
     customer: "Your courier is almost at your location. Get ready!",
   },
   delivered: {
-    customer: "Your order has been delivered! Thank you for using Vendorz.",
+    customer: `Your order has been delivered! Thank you for using ${brand.name}.`,
   },
 };
 
@@ -51,7 +52,7 @@ async function sendSMS(to: string, message: string) {
     await fetch(apiUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
-      body: JSON.stringify({ to: normalizePhone(to), message, from: "Vendorz" }),
+      body: JSON.stringify({ to: normalizePhone(to), message, from: brand.name }),
     });
   } catch (e) {
     console.error("[SMS] Failed to send to", to, e);
@@ -96,7 +97,7 @@ export async function notifyOrderStatus({
   const messages = STATUS_MESSAGES[status];
   if (!messages) return;
 
-  const suffix = ` Order ref: ${orderRef} — vendorz.co.zw`;
+  const suffix = ` Order ref: ${orderRef} — ${brand.name}`;
   const sends: Promise<void>[] = [];
 
   if (customerPhone && messages.customer) {
@@ -117,6 +118,6 @@ export async function notifyOrderStatus({
 }
 
 export async function notifyPaymentReceived(customerPhone: string, amount: number, orderRef: string) {
-  const msg = `Payment of $${amount.toFixed(2)} received for your Vendorz order. Ref: ${orderRef}`;
+  const msg = `Payment of $${amount.toFixed(2)} received for your ${brand.name} order. Ref: ${orderRef}`;
   await Promise.allSettled([sendSMS(customerPhone, msg), sendWhatsApp(customerPhone, msg)]);
 }

@@ -24,6 +24,8 @@ export interface Seller {
   created_at: string;
 }
 
+export type ConditionGrade = "new" | "excellent" | "good" | "fair";
+
 export interface Product {
   id: string;
   seller_id: string;
@@ -33,6 +35,12 @@ export interface Product {
   category: string;
   stock_qty: number;
   is_available: boolean;
+  brand: string | null;
+  model: string | null;
+  storage: string | null;
+  condition_grade: ConditionGrade;
+  warranty_days: number;
+  image_url: string | null;
   created_at: string;
   updated_at: string;
 }

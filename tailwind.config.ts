@@ -1,5 +1,12 @@
 import type { Config } from "tailwindcss";
 
+// "blue" is mapped to CSS variables set from src/config/brand.ts, so the whole
+// existing UI follows the brand palette without touching every component.
+const shades = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900"] as const;
+const blue = Object.fromEntries(
+  shades.map((s) => [s, `rgb(var(--brand-${s}) / <alpha-value>)`])
+);
+
 const config: Config = {
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,6 +16,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        blue,
         brand: {
           50: "#eff6ff",
           100: "#dbeafe",

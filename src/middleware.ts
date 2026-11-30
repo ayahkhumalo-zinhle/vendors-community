@@ -35,7 +35,14 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith("/sign-up") ||
     pathname.startsWith("/auth/callback");
 
-  if (!user && !isAuthRoute) {
+  // Public: the shop, and the Paynow server-to-server callback (it has no login cookie
+  // and would otherwise be redirected to /sign-in, so payments would never confirm).
+  const isPublicRoute =
+    pathname === "/" ||
+    pathname.startsWith("/shop") ||
+    pathname.startsWith("/api/payments/callback");
+
+  if (!user && !isAuthRoute && !isPublicRoute) {
     const url = request.nextUrl.clone();
     url.pathname = "/sign-in";
     return NextResponse.redirect(url);

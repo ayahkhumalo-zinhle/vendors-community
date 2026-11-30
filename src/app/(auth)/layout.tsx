@@ -1,3 +1,4 @@
+import { brand } from "@/config/brand";
 export default function AuthLayout({
   children,
 }: {
@@ -24,10 +25,10 @@ export default function AuthLayout({
             </svg>
           </div>
           <h1 className="text-3xl font-bold text-white tracking-tight">
-            Vendorz
+            {brand.name}
           </h1>
           <p className="text-blue-200 mt-1 text-sm">
-            by Isibaya Dynamic Group
+            {brand.company.legalName}
           </p>
         </div>
 

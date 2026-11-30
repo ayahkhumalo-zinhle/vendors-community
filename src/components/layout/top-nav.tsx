@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { signOut } from "@/app/(auth)/sign-in/actions";
 import { useCart } from "@/components/customer/cart-provider";
 import type { Profile, UserRole } from "@/types";
+import { brand } from "@/config/brand";
 interface TopNavProps {
   profile: Profile | null;
 }
@@ -58,7 +59,7 @@ export function TopNav({ profile }: TopNavProps) {
           href="/dashboard"
           className="font-bold text-slate-900 text-lg tracking-tight flex items-center gap-2 shrink-0"
         >
-          <span className="text-blue-600">Vendor</span>z
+          <span className="text-blue-600">{brand.name}</span>
         </Link>
 
         <nav className="hidden sm:flex items-center gap-1 overflow-x-auto">
