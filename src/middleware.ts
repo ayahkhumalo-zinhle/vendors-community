@@ -40,6 +40,7 @@ export async function middleware(request: NextRequest) {
   const isPublicRoute =
     pathname === "/" ||
     pathname.startsWith("/shop") ||
+    pathname.startsWith("/policies") ||
     pathname.startsWith("/api/payments/callback");
 
   if (!user && !isAuthRoute && !isPublicRoute) {

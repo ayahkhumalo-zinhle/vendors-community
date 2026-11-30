@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { brand } from "@/config/brand";
 
 export function ShopFooter() {
@@ -9,6 +10,11 @@ export function ShopFooter() {
         <p>
           Delivery: {brand.deliveryArea}. Every device comes with a {brand.warrantyDays}-day warranty.
           Claims are handled on WhatsApp.
+        </p>
+        <p>
+          <Link href="/policies" className="text-blue-600 hover:underline">
+            Refunds, warranty and delivery rules
+          </Link>
         </p>
         {wa && (
           <p>
