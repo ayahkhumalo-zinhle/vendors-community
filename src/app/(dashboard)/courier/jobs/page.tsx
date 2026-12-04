@@ -10,8 +10,18 @@ export default async function CourierJobsPage() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/sign-in");
 
-  const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).single();
+  const { data: profile } = await supabase.from("profiles").select("role, is_approved").eq("id", user.id).single();
   if (profile?.role !== "courier") redirect("/dashboard");
+  if (!profile.is_approved) {
+    return (
+      <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center space-y-2">
+        <h1 className="text-xl font-bold text-slate-900">Waiting for approval</h1>
+        <p className="text-slate-600 text-sm">
+          Your runner account has not been approved yet. Send your ID and a selfie on WhatsApp to be approved.
+        </p>
+      </div>
+    );
+  }
 
   const [{ data: available }, { data: mine }] = await Promise.all([
     supabase

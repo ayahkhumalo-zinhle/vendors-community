@@ -20,6 +20,7 @@ export default async function SellerOrdersPage() {
     .from("orders")
     .select("*, order_items(*)")
     .eq("seller_id", seller.id)
+    .eq("payment_status", "paid") // prepay only: the supplier sees an order once it is paid
     .order("created_at", { ascending: false });
 
   return (

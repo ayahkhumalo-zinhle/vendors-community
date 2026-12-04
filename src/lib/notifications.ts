@@ -121,3 +121,59 @@ export async function notifyPaymentReceived(customerPhone: string, amount: numbe
   const msg = `Payment of $${amount.toFixed(2)} received for your ${brand.name} order. Ref: ${orderRef}`;
   await Promise.allSettled([sendSMS(customerPhone, msg), sendWhatsApp(customerPhone, msg)]);
 }
+
+// Sent once, the moment an order is confirmed as paid.
+export async function notifyPaidOrder({
+  orderRef,
+  amount,
+  code,
+  trackUrl,
+  customerPhone,
+  sellerPhone,
+  sellerName,
+  courierPhones,
+  itemsText,
+}: {
+  orderRef: string;
+  amount: number;
+  code: string;
+  trackUrl: string;
+  customerPhone?: string | null;
+  sellerPhone?: string | null;
+  sellerName: string;
+  courierPhones: string[];
+  itemsText: string;
+}) {
+  const sends: Promise<void>[] = [];
+  const both = (phone: string, msg: string) => {
+    sends.push(sendSMS(phone, msg));
+    sends.push(sendWhatsApp(phone, msg));
+  };
+
+  if (customerPhone) {
+    both(
+      customerPhone,
+      `Payment of $${amount.toFixed(2)} received for your ${brand.name} order ${orderRef}. ` +
+        `Your delivery code is ${code}. Open the box and check the device first, then give the runner this code only if you are happy. ` +
+        `Track your order: ${trackUrl}`
+    );
+  }
+  if (sellerPhone) {
+    sends.push(
+      sendWhatsApp(
+        sellerPhone,
+        `New PAID order ${orderRef} for ${sellerName}: ${itemsText}. Please pack it and have it ready for the runner.`
+      )
+    );
+  }
+  for (const phone of courierPhones) {
+    sends.push(
+      sendWhatsApp(
+        phone,
+        `New delivery job ${orderRef} (${brand.name}). Open ${process.env.NEXT_PUBLIC_SITE_URL}/courier/jobs to accept. First to accept gets it.`
+      )
+    );
+  }
+
+  await Promise.allSettled(sends);
+}

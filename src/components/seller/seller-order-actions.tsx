@@ -15,7 +15,8 @@ export function SellerOrderActions({ orderId, currentStatus }: Props) {
   const router = useRouter();
   const config = ORDER_STATUS_CONFIG[currentStatus];
 
-  if (!config.next || currentStatus === "cancelled") return null;
+  // Only the runner can mark an order delivered (needs the customer's code).
+  if (!config.next || currentStatus === "cancelled" || config.next === "delivered") return null;
 
   const advance = () => {
     startTransition(async () => {

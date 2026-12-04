@@ -15,7 +15,7 @@ export function ShopHeader({ signedIn }: { signedIn: boolean }) {
         </Link>
         <div className="flex items-center gap-2 text-sm">
           <Link
-            href="/customer/cart"
+            href="/cart"
             className="relative px-3 py-1.5 rounded-lg text-slate-700 hover:bg-slate-100 font-medium"
           >
             Cart

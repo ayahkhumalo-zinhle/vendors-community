@@ -7,6 +7,7 @@ export interface Profile {
   ecocash_number: string | null;
   role: UserRole;
   avatar_url: string | null;
+  is_approved?: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -60,7 +61,10 @@ export type OrderStatus =
 
 export interface Order {
   id: string;
-  customer_id: string;
+  customer_id: string | null;
+  guest_name?: string | null;
+  guest_phone?: string | null;
+  tracking_token?: string;
   seller_id: string;
   courier_id: string | null;
   status: OrderStatus;

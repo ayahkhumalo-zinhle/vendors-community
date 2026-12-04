@@ -16,7 +16,7 @@ const PALETTE = {
 } as const;
 
 export const brand = {
-  name: "Tengesa", // placeholder trading name
+  name: "Netaya", // trading name for the phones and electronics catalogue (Tengesa is a different, later project)
   tagline: "Graded phones and electronics, delivered in Ruwa and Harare.",
   promise: "Every device graded. Every order backed by a 30-day warranty.",
   logoPath: null as string | null, // e.g. "/logo.svg" once the logo arrives

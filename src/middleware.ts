@@ -41,6 +41,8 @@ export async function middleware(request: NextRequest) {
     pathname === "/" ||
     pathname.startsWith("/shop") ||
     pathname.startsWith("/policies") ||
+    pathname.startsWith("/cart") ||
+    pathname.startsWith("/track") ||
     pathname.startsWith("/api/payments/callback");
 
   if (!user && !isAuthRoute && !isPublicRoute) {
